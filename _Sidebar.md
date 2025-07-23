@@ -1,4 +1,4 @@
-[<u>Home</u>](https://github.com/PrincetonUniversity/Tiger_HLM_Routing/wiki)
+[<u>Home</u>](https://github.com/PrincetonUniversity/Tiger_HLM_GPU/wiki)
 
 <u>Getting Started</u>
 * [Download](Download)
