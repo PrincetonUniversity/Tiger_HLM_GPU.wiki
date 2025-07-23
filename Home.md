@@ -1,4 +1,4 @@
-# Welcome to the Tiger HLM Routing wiki!
+# Welcome to the Tiger HLM GPU Runoff wiki!
 
 The Tiger Hillslope Link Model (HLM) is a complete rewrite of the original HLM idea developed by the Iowa Flood Center. This specific code is the runoff equations only and is complemented by the Tiger HLM Routing code, which routes the runoff and outputs streamflow hydrographs.
 
