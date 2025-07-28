@@ -10,7 +10,7 @@
 * [Compiling](Compiling)
 * [CUDA](CUDA)
 * [The YAML File](The-YAML-File)
-* [Spatial Parameters](Spatial Parameters)
+* [Spatial Parameters](Spatial-Parameters)
 * [Forcings](Forcings)
 * [Initial Conditions](Initial-Conditions)
 * [Output Files](Output-Files)
