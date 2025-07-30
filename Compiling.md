@@ -76,9 +76,9 @@ When `VERBOSE=1` is specified, the Makefile prints full compilation and linking 
 You can combine these options when building:
 
 ```bash
-make                  # Default optimized build
-make DEBUG=1          # Build with CUDA debugging enabled
-make VERBOSE=1        # Show all compiler/linker commands
+make                   # Default optimized build
+make DEBUG=1           # Build with CUDA debugging enabled
+make VERBOSE=1         # Show all compiler/linker commands
 make DEBUG=1 VERBOSE=1 # Debug build with verbose output
 ```
 
