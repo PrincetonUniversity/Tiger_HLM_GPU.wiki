@@ -22,12 +22,12 @@ mpirun -np 2 ./bin/runoff data/Stony_Brook/config_Stony_Brook.yaml
 
 This should generate the following in the `/data/Stony_Brook/outputs/` folder
 ```bash
-dense_2017_20170101_20171231.nc  
-dense_2018_20180101_20181231.nc  
-final_2017_20170101_20171231.nc  
-final_2018_20180101_20181231.nc
-runoff_2017_20170101_20171231.nc
-runoff_2018_20180101_20181231.nc
+dense_20170101_20171231.nc  
+dense_20180101_20181231.nc  
+final_20170101_20171231.nc  
+final_20180101_20181231.nc
+runoff_20170101_20171231.nc
+runoff_20180101_20181231.nc
 ```
 
 ## Example Details
