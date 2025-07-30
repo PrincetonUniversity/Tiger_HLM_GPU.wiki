@@ -32,4 +32,4 @@ runoff_2018_20180101_20181231.nc
 
 ## Example Details
 
-For more details on the simulations and instructions on generating the parameter lookup files, please refer to the provided Jupyter notebook `simulation_example.ipynb` located in the scripts/ folder.
+For more details on the simulations and instructions on generating the parameter lookup files, please refer to the provided Jupyter notebook `generate_params_lookup.ipynb` located in the scripts/ folder.
