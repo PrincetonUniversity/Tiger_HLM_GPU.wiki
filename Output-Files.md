@@ -1,7 +1,3 @@
-Here is your section rewritten in the same format and style as the provided build instructions:
-
----
-
 The **Tiger-HLM Routing** module writes its simulation results as **NetCDF** files. These outputs are generated automatically at the end of each simulated time chunk. The output system is fully configurable and supports multiple file types depending on the user’s analysis needs.
 
 ## Output Configuration
