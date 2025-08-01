@@ -1,6 +1,6 @@
 Meteorological forcing data (e.g., precipitation, temperature) are supplied via NetCDF files and mapped to stream network locations using a lookup table. The forcing inputs are specified in the configuration file (config.yaml) under the forcings section. These inputs drive the model’s processes such as snow accumulation/melt, evapotranspiration, and runoff generation.
 
-The model expects forcing data to be organized as 3D variables in the form [time, lat, lon]. A separate CSV file maps each stream to the corresponding grid cell (latitude, longitude indices).
+The model requires forcing data to be stored in NetCDF format as 3D variables with dimensions `[time, lat, lon]`, while a separate CSV file links each stream to its corresponding grid cell using latitude and longitude indices.
 
 ---
 
