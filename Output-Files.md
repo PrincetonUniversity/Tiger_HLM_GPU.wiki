@@ -81,7 +81,7 @@ Captures **end-of-run conditions** or **restart states**.
 
 ---
 
-### 3. Runoff Output File (Optional)
+### 3. Runoff Output File
 
 **Enable/Disable:** Controlled by `runoff_output_file`
 **Filename Pattern:**
