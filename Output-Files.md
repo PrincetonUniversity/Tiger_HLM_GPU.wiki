@@ -52,7 +52,6 @@ Time is stored in minutes since the start of the chunk (`units: minutes since YY
 **Purpose:**
 Provides full timeseries of internal model states.
 
-### State Variables
 
 The states included correspond to the indices defined in `output.states`.
 For **Model204**, these typically include:
