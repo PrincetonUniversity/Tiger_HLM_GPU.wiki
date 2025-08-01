@@ -49,6 +49,17 @@ Ensure your forcing NetCDF files contain named dimensions like `latitude` and `l
 
 ---
 
+#### Required Libraries 
+
+```python
+import xarray as xr
+from glob import glob
+import numpy as np
+import pandas as pd
+from scipy.spatial import cKDTree
+```
+
+
 #### Precipitation Lookup (`Stony_Brook_pr_AORC_lookup.csv`)
 
 ```python
