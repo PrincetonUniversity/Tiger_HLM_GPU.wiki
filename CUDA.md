@@ -84,5 +84,3 @@ The solver allocates device buffers for:
 * Stiffness flags (`d_stiff`)
 
 Data transfer between host and device is handled via `cudaMemcpy`, with error-checked wrappers (`CUDA_CHECK`).
-
----
