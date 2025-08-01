@@ -50,10 +50,9 @@ A 3D array `[system, time, variable]` storing all state variables.
 Time is stored in minutes since the start of the chunk (`units: minutes since YYYY-MM-DDTHH:MM:SSZ`).
 
 **Purpose:**
-Provides full hydrographs and internal model states.
+Provides full timeseries of internal model states.
 
-**Use Case:**
-Ideal for **detailed time series analysis** and **model calibration**.
+
 
 ---
 
@@ -71,9 +70,6 @@ A 2D array `[system, variable]` storing the final state of each link for the sim
 
 **Purpose:**
 Captures **end-of-run conditions** or **restart states**.
-
-**Use Case:**
-Used for **chaining simulations year-to-year** or initializing **future runs**.
 
 ---
 
@@ -93,10 +89,7 @@ A 2D array `[system, time]` storing only:
 * `total_runoff`
 
 **Purpose:**
-Focuses exclusively on **runoff-related outputs**.
-
-**Use Case:**
-Recommended for **peak flow analysis** and **flood modeling** where full state data is not required.
+Stores only **runoff outputs**, which is used by the Tiger-HLM Routing module to generate streamflow hydrographs.
 
 ---
 
