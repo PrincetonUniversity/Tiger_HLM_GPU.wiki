@@ -1,5 +1,3 @@
-## Spatial Parameters File
-
 Spatially varying model parameters are provided via a CSV file specified in `config.yaml` under the `parameters.spatially_varying_file` field. This file contains **per-stream physical properties** required by `Model204` to compute infiltration, percolation, evapotranspiration, snowmelt, and runoff.
 
 Each row represents a single stream link, and column names must match **exactly** as listed below. The model directly reads these columns, applies unit conversions internally, and uses them in the ODE system.
