@@ -1,9 +1,21 @@
-Tiger-HLM is a distributed rainfall-runoff-streamflow model based on the original HLM concept developed by the Iowa Flood Center (IFC). It simulates hydrologic processes by partitioning the landscape into **self-contained hydrologic response units**, where **each hillslope is directly linked to a corresponding river segment**. This structure enables the formulation of a system of ordinary differential equations (ODEs) to represent water fluxes across the network.
+Tiger-HLM is a distributed rainfall-runoff-streamflow model based on the original HLM concept developed by the Iowa Flood Center (IFC).  
 
-The **Tiger-HLM Runoff** module is a **GPU-accelerated, high-performance hydrologic model** that generates runoff at the hillslope scale. It forms the runoff generation component of the Tiger Hillslope Link Model (Tiger-HLM) framework, while streamflow routing is handled by the separate [**[Tiger-HLM Routing](https://github.com/PrincetonUniversity/Tiger_HLM_Routing)**](https://github.com/PrincetonUniversity/Tiger_HLM_Routing) module. The runoff module can also be used **independently** to produce high-resolution runoff estimates.
+It builds upon the **HLM TETIS** framework, which decomposes hydrologic processes into interconnected storage components to better capture runoff generation mechanisms across diverse landscapes. In this framework, hydrologic processes are simulated by partitioning the landscape into **self-contained hydrologic response units**, where **each hillslope is directly linked to a corresponding river segment**. This structure enables the formulation of a system of ordinary differential equations (ODEs) to represent water fluxes throughout the network.
 
-The model is optimized for **large-scale simulations**, with high-resolution hillslopes (average area: **0.18 km²**) linked to river segments (average length: **0.47 km**) derived from the [**[Hydrography 90 m](https://hydrography.org/hydrography90m/hydrography90m_layers)**](https://hydrography.org/hydrography90m/hydrography90m_layers) dataset.
+---
 
+### Tiger-HLM Runoff Module
+
+The **Tiger-HLM Runoff** module is a **physics-based, calibration-free hydrologic model** implemented in **C++** with **GPU acceleration**. It is designed as a **high-performance tool** for simulating runoff generation at the hillslope scale.  
+
+It serves as the runoff generation component of the Tiger Hillslope Link Model (Tiger-HLM) framework, while streamflow routing is handled by the separate [**Tiger-HLM Routing**](https://github.com/PrincetonUniversity/Tiger_HLM_Routing) module.  
+The runoff model can also be used **independently** to produce high-resolution runoff estimates.
+
+---
+
+### High-Resolution Domain Representation
+
+The model is optimized for **large-scale simulations**, using high-resolution hillslopes (average area: **0.18 km²**) linked to river segments (average length: **0.47 km**) derived from the [**Hydrography 90 m**](https://hydrography.org/hydrography90m/hydrography90m_layers) dataset.  
 
 ---
 
