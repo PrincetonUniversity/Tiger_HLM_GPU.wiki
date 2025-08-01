@@ -3,35 +3,13 @@ Tiger-HLM is a distributed rainfall-runoff-streamflow model based on the origina
 
 Tiger-HLM Runoff model is designed for **large-scale, high-resolution simulations** using **GPU acceleration** and **distributed parallelism**. It focuses on **hillslope-scale processes**, where the landscape is divided into hillslopes (average area: **0.18 km²**) linked to river segments (average length: **0.47 km**) derived from **Hydrography 90 m**.
 
----
-
-## Hillslope Model Structure
-
-Each hillslope consists of **five connected storage components**:
-
-1. **Snow Tank (H₀):**  
-   - Accumulates precipitation as snow.  
-   - Releases melt when temperature exceeds a threshold.
-
-2. **Static Tank (H₁):**  
-   - Represents shallow soil moisture.  
-   - Regulates infiltration and evapotranspiration.  
-
-3. **Surface Tank (H₂):**  
-   - Stores excess water above infiltration capacity.  
-   - Contributes directly to surface runoff.  
-
-4. **Gravitational Tank (H₃):**  
-   - Represents percolating water and lateral subsurface flow (interflow).  
-
-5. **Aquifer Tank (H₄):**  
-   - Models deep groundwater storage and baseflow contributions.  
 
 ---
 
 ## Model Diagram
 
 The following figure illustrates the **hillslope storage structure** and **fluxes**:
+
 
 
 
