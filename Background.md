@@ -39,80 +39,115 @@ The following figure illustrates the **hillslope storage structure** and **fluxe
 ---
 ## Governing Equations
 
-The Tiger-HLM Runoff (`Runoff5`) model represents water movement through five interconnected storages (snow, static soil, surface water, gravitational water, and aquifer). The evolution of these storages is described by a system of **ordinary differential equations (ODEs)**:
+The Tiger-HLM Runoff (`Runoff5`) model represents water movement through five interconnected storages 
+(snow, static soil, surface water, gravitational water, and aquifer).  
+The evolution of these storages is described by a system of **ordinary differential equations (ODEs):**
 
+---
 
 ### 1. Snow Storage (H₀)
 
-$$
+\[
 \frac{dH_0}{dt} = P_s - M_s
-$$
+\]
 
-* $H_0$: Snow storage
-* $P_s$: Snow accumulation (precipitation stored as snow when $T < T_{thr}$)
-* $M_s$: Snowmelt (temperature-dependent, $M_s = \min(H_0, m_f \cdot T)$)
+- **H₀** – Snow water equivalent (SWE)  
+- **Pₛ** – Snow accumulation from precipitation (only when \(T < T_{\text{thr}}\))  
+- **Mₛ** – Snowmelt released as liquid water (only when \(T > T_{\text{melt}}\))  
+
+#### **Snow Tank Process Description**
+
+The snow tank controls how precipitation is partitioned between snowfall and rainfall and how existing snowpack melts:  
+
+- When **air temperature** \(T < T_{\text{thr}}\):  
+  - All precipitation is stored as snow (\(P_s = P_r\))  
+  - Melt does not occur unless \(T > T_{\text{melt}}\).  
+
+- When **temperature exceeds the melt threshold** \(T_{\text{melt}}\):  
+  - A portion of the snowpack melts:  
+    \[
+    M_s = \min(H_0, m_f \cdot T)
+    \]
+  - Meltwater is routed as input to the next storage.  
+
+- When **\(T \geq T_{\text{thr}}\)**:  
+  - Precipitation falls as rain (\(P_s = 0\)), and rainfall is directly routed downstream.  
+  - If snowpack exists, meltwater is added to the rainfall flux:  
+    \[
+    x_1 = P_r + M_s
+    \]
+  - The snow storage decreases only by the amount of melt:
+    \[
+    \frac{dH_0}{dt} = -M_s
+    \]
+
+> **Code mapping:** The logic uses two thresholds (`temp_thr` for snow accumulation and `melt_thr` for snowmelt) to determine whether precipitation is stored as snow, melts partially, or is routed as rainfall. Meltwater (`M_s`) is constrained by the current snowpack \(H_0\) and flows to the static soil moisture storage.
 
 ---
 
 ### 2. Static Soil Moisture (H₁)
 
-$$
-\frac{dH_1}{dt} = (P_r + M_s) - R_{ex} - ET_s
-$$
+\[
+\frac{dH_1}{dt} = (P_r + M_s) - R_{\text{ex}} - ET_s
+\]
 
-* $H_1$: Static soil water storage
-* $P_r$: Rainfall input
-* $R_{ex}$: Excess water overflow to surface when $H_1 > H_u$ or ground is frozen
-* $ET_s$: Actual evapotranspiration computed as $ET_s = \min(PET, H_1) \cdot f(s)$
+- **H₁** – Static soil water storage  
+- **Pᵣ** – Rainfall input  
+- **Rₑₓ** – Excess water overflow to surface when \(H_1 > H_u\) or ground is frozen  
+- **ETₛ** – Actual evapotranspiration \(ET_s = \min(PET, H_1) \cdot f(s)\)  
 
-> In the code: `dydt[STATE_STATIC] = d1 - out1`, where `d1` is water input and `out1` is evapotranspiration.
+> **Code mapping:** `dydt[STATE_STATIC] = d1 - out1`, where `d1` is water input and `out1` is evapotranspiration.
 
 ---
 
 ### 3. Surface Water Storage (H₂)
 
-$$
-\frac{dH_2}{dt} = R_{ex} - I_s - Q_s
-$$
+\[
+\frac{dH_2}{dt} = R_{\text{ex}} - I_s - Q_s
+\]
 
-* $H_2$: Surface storage
-* $I_s$: Infiltration to gravitational storage (blocked if ground is frozen)
-* $Q_s$: Overland flow, computed using Manning’s equation:
+- **H₂** – Surface storage  
+- **Iₛ** – Infiltration to gravitational storage (blocked if ground is frozen)  
+- **Qₛ** – Overland flow, computed with Manning’s equation:
 
-$$
+\[
 Q_s = H_2 \cdot \min\Bigl(1, \alpha_2 \frac{L}{A_h} \cdot 60\Bigr)
-$$
+\]
 
-where $\alpha_2 = \frac{1}{n} H_2^{2/3} \sqrt{S}$.
+where:
 
-> In the code: `dydt[STATE_SURFACE] = d2 - out2`, with `out2` as surface runoff.
+\[
+\alpha_2 = \frac{1}{n} H_2^{2/3} \sqrt{S}
+\]
+
+> **Code mapping:** `dydt[STATE_SURFACE] = d2 - out2`, with `out2` as surface runoff.
 
 ---
 
 ### 4. Gravitational Water Storage (H₃)
 
-$$
+\[
 \frac{dH_3}{dt} = I_s - I_g - Q_g
-$$
+\]
 
-* $H_3$: Gravitational (percolation) storage
-* $I_g$: Percolation to groundwater
-* $Q_g$: Interflow, parameterized as $Q_g = H_3 / \alpha_3$
+- **H₃** – Gravitational (percolation) storage  
+- **I_g** – Percolation to groundwater  
+- **Q_g** – Interflow, parameterized as \(Q_g = H_3 / \alpha_3\)  
 
-> In the code: `dydt[STATE_GRAV] = d3 - out3`.
+> **Code mapping:** `dydt[STATE_GRAV] = d3 - out3`.
 
 ---
 
 ### 5. Aquifer Storage (H₄)
 
-$$
+\[
 \frac{dH_4}{dt} = I_g - Q_b
-$$
+\]
 
-* $H_4$: Aquifer storage
-* $Q_b$: Baseflow, parameterized as $Q_b = H_4 / \alpha_4$
+- **H₄** – Aquifer storage  
+- **Q_b** – Baseflow, parameterized as \(Q_b = H_4 / \alpha_4\)  
 
-> In the code: `dydt[STATE_AQUIFER] = d4 - out4`.
+> **Code mapping:** `dydt[STATE_AQUIFER] = d4 - out4`.
 
 ---
 
@@ -120,80 +155,19 @@ $$
 
 The model computes two additional states for runoff outputs:
 
-$$
-Q_{surf} = Q_s
-$$
-
-$$
-R_{total} = Q_s + Q_g + Q_b
-$$
-
-> In the code:
->
-> * `dydt[STATE_SURF_RUNOFF]` is driven by `out2` (surface runoff).
-> * `dydt[STATE_TOTAL_RUNOFF]` is the sum of surface, interflow, and baseflow divided by $c_1$ (unit conversion).
-
-
----
-## Governing Equations
-
-The water balance for each storage is formulated as a system of **ordinary differential equations (ODEs):**
-
 \[
-\frac{dH_0}{dt} = X_0 - Y_0
-\]
-- \( H_0 \) – Snow storage  
-- \( X_0 \) – Snow accumulation (precipitation as snow)  
-- \( Y_0 \) – Snowmelt  
-
----
-
-\[
-\frac{dH_1}{dt} = X_1 + Y_0(H_0) - X_2 - Y_1 - I_2
-\]
-- \( H_1 \) – Static soil moisture  
-- \( X_1 \) – Rainfall input to soil  
-- \( X_2 \) – Excess runoff  
-- \( Y_1 \) – Evapotranspiration  
-- \( I_2 \) – Infiltration to gravitational storage  
-
----
-
-\[
-\frac{dH_2}{dt} = X_2(H_1) - Y_2
-\]
-- \( H_2 \) – Surface water storage  
-- \( Y_2 \) – Overland flow (surface runoff)  
-
----
-
-\[
-\frac{dH_3}{dt} = I_2(H_1) - I_3 - Y_3
-\]
-- \( H_3 \) – Gravitational water  
-- \( I_3 \) – Percolation to aquifer  
-- \( Y_3 \) – Lateral subsurface runoff (interflow)  
-
----
-
-\[
-\frac{dH_4}{dt} = I_3(H_3) - Y_4
-\]
-- \( H_4 \) – Aquifer storage  
-- \( Y_4 \) – Groundwater discharge (baseflow)  
-
----
-
-### Total Runoff
-
-The **total runoff** exported from each hillslope is:
-
-\[
-R_{\text{total}} = Y_2 + Y_3 + Y_4
+Q_{\text{surf}} = Q_s
 \]
 
----
+\[
+R_{\text{total}} = Q_s + Q_g + Q_b
+\]
 
+> **Code mapping:**  
+> - `dydt[STATE_SURF_RUNOFF]` is driven by `out2` (surface runoff).  
+> - `dydt[STATE_TOTAL_RUNOFF]` is the sum of surface, interflow, and baseflow divided by \(c_1\) (unit conversion).
+
+---
 ## Numerical Implementation
 
 Tiger-HLM Runoff is implemented as a GPU-accelerated hydrologic solver:
