@@ -1,17 +1,20 @@
+Tiger-HLM is a distributed rainfall-runoff-streamflow model based on the original HLM concept developed by the Iowa Flood Center (IFC). It simulates hydrologic processes by partitioning the landscape into **self-contained hydrologic response units**, where **each hillslope is directly linked to a corresponding river segment**. This structure enables the formulation of a system of ordinary differential equations (ODEs) to represent water fluxes across the network.
 
-Tiger-HLM is a distributed rainfall-runoff-streamflow model based on the original HLM concept developed by the Iowa Flood Center (IFC). In this framework, hydrologic processes are simulated by partitioning the landscape into **self-contained hydrologic response units** consisting of hillslopes connected to river channel links. This structure enables the formulation of a system of ordinary differential equations (ODEs) to represent water fluxes throughout the model.
+The **Tiger-HLM Runoff** module is a **GPU-accelerated, high-performance hydrologic model** that generates runoff at the hillslope scale. It forms the runoff generation component of the Tiger Hillslope Link Model (Tiger-HLM) framework, while streamflow routing is handled by the separate [**[Tiger-HLM Routing](https://github.com/PrincetonUniversity/Tiger_HLM_Routing)**](https://github.com/PrincetonUniversity/Tiger_HLM_Routing) module. The runoff module can also be used **independently** to produce high-resolution runoff estimates.
 
-Tiger-HLM Runoff model is designed for **large-scale, high-resolution simulations** using **GPU acceleration** and **distributed parallelism**. It focuses on **hillslope-scale processes**, where the landscape is divided into hillslopes (average area: **0.18 km²**) linked to river segments (average length: **0.47 km**) derived from **Hydrography 90 m**.
+The model is optimized for **large-scale simulations**, with high-resolution hillslopes (average area: **0.18 km²**) linked to river segments (average length: **0.47 km**) derived from the [**[Hydrography 90 m](https://hydrography.org/hydrography90m/hydrography90m_layers)**](https://hydrography.org/hydrography90m/hydrography90m_layers) dataset.
 
 
 ---
 
 ## Model Diagram
 
-The following figure illustrates the **hillslope storage structure** and **fluxes**:
+The following figure illustrates the **hillslope storage components** and **fluxes**:
 
-
-
+<p align="center">
+  <img width="659" height="522" alt="Tiger-HLM_runoff_image" 
+       src="https://github.com/user-attachments/assets/f9187ed7-91ec-4dbf-990d-a051b14aa04b" />
+</p>
 
 
 ---
