@@ -1,4 +1,3 @@
-## Makefile  
 The codebase uses a manually written `Makefile` located in the top-level directory that has been tested on the Della HPC system. To build the project, you can use standard `make` commands. Additionally, make sure that HDF5 and NETCDF modules or paths are defined before building. 
 
 Before compiling, it is strongly recommended that you clean any previously built files to ensure a fresh and consistent build:
