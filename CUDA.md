@@ -7,7 +7,6 @@ In this project, CUDA is used to integrate multiple independent stream systems c
 The integration kernels are defined in:
 
 * `rk45_kernel.cu` – RK45 kernel (`rk45_then_radau_multi`) with stiffness detection
-* `radau_kernel.cu` – Radau-IIA kernel for flagged stiff systems
 
 ### Enabling CUDA Compilation
 
