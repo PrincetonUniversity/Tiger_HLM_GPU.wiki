@@ -52,6 +52,15 @@ Time is stored in minutes since the start of the chunk (`units: minutes since YY
 **Purpose:**
 Provides full timeseries of internal model states.
 
+### State Variables
+
+The states included correspond to the indices defined in `output.states`.
+For **Model204**, these typically include:
+
+```
+STATE_SNOW, STATE_STATIC, STATE_SURFACE, STATE_GRAV, STATE_AQUIFER, 
+STATE_TEMP_AIR, STATE_TEMP_SOIL, STATE_SURF_RUNOFF, STATE_TOTAL_RUNOFF
+```
 
 
 ---
@@ -95,15 +104,6 @@ Stores only **runoff outputs**, which is used by the Tiger-HLM Routing module to
 
 ## Additional Details
 
-### State Variables
-
-The states included correspond to the indices defined in `output.states`.
-For **Model204**, these typically include:
-
-```
-STATE_SNOW, STATE_STATIC, STATE_SURFACE, STATE_GRAV, STATE_AQUIFER, 
-STATE_TEMP_AIR, STATE_TEMP_SOIL, STATE_SURF_RUNOFF, STATE_TOTAL_RUNOFF
-```
 
 ### Time Chunks
 
