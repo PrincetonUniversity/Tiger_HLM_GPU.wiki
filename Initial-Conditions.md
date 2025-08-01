@@ -9,7 +9,7 @@ The `initial` block in `config.yaml` looks like this:
 initial:
   mode: "constant"            # Options: "constant" or "from_file"
   value: [0.01, 0.1, 0.0, 0.0, 0.01, 1.0, 1.0, 0.0, 0.0]
-  file: "/path/to/initial.nc" # Required if mode = "file"
+  file: "/path/to/initial.nc" # Required if mode = "from_file"
 ```
 
 ## Option Definitions
