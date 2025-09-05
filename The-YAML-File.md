@@ -116,7 +116,7 @@ The configuration file shown above is available at: /data/Stony_Brook/config_Sto
 
 * **`mode`**: Determines how to initialize model states:
 
-  * `"constant"` — Uses predefined constant values.
+  * `"constant"` — Uses predefined constant values which can be specified in the values "[]" array.
   * `"from_file"` — Loads state variables from a specified file.
 * **`file`**: Path to the file containing initial states (only used if `mode = "from_file"`).
 
