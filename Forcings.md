@@ -52,13 +52,82 @@ Ensure your forcing NetCDF files contain named dimensions like `latitude` and `l
 #### Required Libraries 
 
 ```python
-import xarray as xr
-from glob import glob
+import os
 import numpy as np
 import pandas as pd
+import xarray as xr
 from scipy.spatial import cKDTree
 ```
 
+Helper functions
+```python
+def _find_var(ds, candidates):
+    for name in candidates:
+        if name in ds.coords:
+            return ds[name]
+        if name in ds.data_vars:
+            return ds[name]
+    return None
+
+def get_latlon_mesh_raw(ds):
+    lat = _find_var(ds, ("latitude","lat","y"))
+    lon = _find_var(ds, ("longitude","lon","x"))
+    if lat is None or lon is None:
+        raise RuntimeError(f"Could not find lat/lon. Coords: {list(ds.coords)} Vars: {list(ds.data_vars)}")
+    latv = np.asarray(lat.values)
+    lonv = np.asarray(lon.values)
+    if latv.ndim == 1 and lonv.ndim == 1:
+        lon2d, lat2d = np.meshgrid(lonv, latv)
+    elif latv.ndim == 2 and lonv.ndim == 2:
+        lat2d, lon2d = latv, lonv
+    else:
+        raise RuntimeError(f"Unsupported lat/lon shapes: {latv.shape}, {lonv.shape}")
+    return lat2d, lon2d
+
+def build_lookup_like_reference(nc_path, params_csv, out_csv):
+    if not os.path.isfile(nc_path):
+        raise FileNotFoundError(f"Missing {nc_path}")
+    if not os.path.isfile(params_csv):
+        raise FileNotFoundError(f"Missing {params_csv}")
+
+    ds = xr.open_dataset(nc_path, engine="netcdf4")
+    lat2d, lon2d = get_latlon_mesh_raw(ds)
+
+    centroids = pd.read_csv(params_csv)
+    if not REQUIRED_COLS.issubset(centroids.columns):
+        raise ValueError(f"{params_csv} must have columns {REQUIRED_COLS}. Got {centroids.columns.tolist()}")
+
+    target_points = centroids[["centroid_lat", "centroid_lon"]].to_numpy()  # raw lon, like reference
+    grid_points = np.column_stack((lat2d.ravel(), lon2d.ravel()))
+    tree = cKDTree(grid_points)
+
+    distances, flat_indexes = tree.query(target_points)
+    lat_idx, lon_idx = np.unravel_index(flat_indexes, lat2d.shape)
+
+    out = pd.DataFrame({
+        "stream": centroids["stream"].to_numpy(),
+        "lat_index": lat_idx,
+        "lon_index": lon_idx
+    })
+    out.to_csv(out_csv, index=False)
+    print(f"[OK] wrote {out_csv} (rows={len(out)})")
+    return out
+```
+
+Configuration
+```python
+# Specify path to .nc files and spatial params file
+PARAMS_CSV  = "./Stony_Brook/Stony_Brook_spatial_params.csv"
+PR_NC_PATH  = "./Stony_Brook/pr_hourly_AORC_2017.nc"
+T2M_NC_PATH = "./Stony_Brook/t2m_daily_avg_AORC_2017.nc"
+
+# Specify the path to lookup .csv files
+PR_OUT_CSV  = "./Stony_Brook/Stony_Brook_pr_AORC_lookup.csv"
+T2M_OUT_CSV = "./Stony_Brook/Stony_Brook_t2m_AORC_lookup.csv"
+
+# Specify the columns in generated lookup .csv files
+REQUIRED_COLS = {"stream", "centroid_lat", "centroid_lon"}
+```
 
 #### Precipitation Lookup (`Stony_Brook_pr_AORC_lookup.csv`)
 
