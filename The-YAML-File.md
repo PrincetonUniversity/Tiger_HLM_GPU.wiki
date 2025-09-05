@@ -183,3 +183,18 @@ Each forcing variable is specified with:
 * **`initial_step`**: Suggested initial step size (in minutes).
 * **`override_initial_step`**: If `true`, overrides the solver’s automatic initial step size estimation.
 
+---
+
+### **flags**
+
+* **`use_mpi`**:
+
+  * `true` — Enable MPI parallel execution. Each rank will bind to a GPU, process its own subset of hillslopes, and write rank-suffixed outputs.
+  * `false` — Run in serial (single rank, single GPU). If the job is launched with multiple MPI processes while this is `false`, the program will exit to prevent duplicate work.
+
+* **`max_gpu_mem_gb`**: Maximum GPU memory (in GiB) that the solver is allowed to use. This is used when computing safe chunk sizes for forcing and state data.
+
+  * For **NVIDIA A100 GPUs** use `80`.
+  * For **NVIDIA H200 GPUs** use `96`.
+
+* **`gpu_mem_buffer_pct`**: Percentage of GPU memory to reserve as a buffer. Prevents out-of-memory errors by keeping some headroom.
