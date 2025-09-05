@@ -59,7 +59,7 @@ import xarray as xr
 from scipy.spatial import cKDTree
 ```
 
-Helper functions
+#### Helper functions
 ```python
 def _find_var(ds, candidates):
     for name in candidates:
@@ -114,7 +114,7 @@ def build_lookup_like_reference(nc_path, params_csv, out_csv):
     return out
 ```
 
-Configuration
+#### Configuration
 ```python
 # Specify path to .nc files and spatial params file
 PARAMS_CSV  = "./Stony_Brook/Stony_Brook_spatial_params.csv"
@@ -132,68 +132,12 @@ REQUIRED_COLS = {"stream", "centroid_lat", "centroid_lon"}
 #### Precipitation Lookup (`Stony_Brook_pr_AORC_lookup.csv`)
 
 ```python
-# Read hillslope centroids
-centroids = pd.read_csv('./Stony_Brook/Stony_Brook_spatial_params.csv')
-target_points = centroids[['centroid_lat', 'centroid_lon']].to_numpy()
-
-# Load lat/lon grid from the precipitation NetCDF
-lat = pr_diff.latitude.values  # Replace with your dataset object
-lon = pr_diff.longitude.values
-
-# Build 2D grid and flatten for KDTree
-lon2d, lat2d = np.meshgrid(lon, lat)
-grid_points = np.column_stack((lat2d.ravel(), lon2d.ravel()))
-tree = cKDTree(grid_points)
-
-# Find closest grid cell for each centroid
-distances, flat_indexes = tree.query(target_points)
-lat_idx, lon_idx = np.unravel_index(flat_indexes, lat2d.shape)
-
-# Construct DataFrame for output
-df = centroids[['stream', 'centroid_lat', 'centroid_lon']].copy()
-df['lat_index'] = lat_idx
-df['lon_index'] = lon_idx
-df['grid_lat'] = lat2d[lat_idx, lon_idx]
-df['grid_lon'] = lon2d[lat_idx, lon_idx]
-
-# Optional preview
-print(df.head())
-
-# Save lookup table
-df[['stream', 'lat_index', 'lon_index']].to_csv('./Stony_Brook/Stony_Brook_pr_AORC_lookup.csv', index=False)
+pr_file  = build_lookup_like_reference(PR_NC_PATH,  PARAMS_CSV, PR_OUT_CSV)
 ```
 
 #### Temperatures Lookup (`Stony_Brook_t2m_AORC_lookup.csv`)
 ```python
-# Read hillslope centroids
-centroids = pd.read_csv('./Stony_Brook/Stony_Brook_spatial_params.csv')
-target_points = centroids[['centroid_lat', 'centroid_lon']].to_numpy()
-
-# Load lat/lon grid from the temperature NetCDF
-lat = t2m_daily_avg_celsius.latitude.values
-lon = t2m_daily_avg_celsius.longitude.values
-
-# Build 2D grid and flatten for KDTree
-lon2d, lat2d = np.meshgrid(lon, lat)
-grid_points = np.column_stack((lat2d.ravel(), lon2d.ravel()))
-tree = cKDTree(grid_points)
-
-# Find closest grid cell for each centroid
-distances, flat_indexes = tree.query(target_points)
-lat_idx, lon_idx = np.unravel_index(flat_indexes, lat2d.shape)
-
-# Construct DataFrame for output
-df = centroids[['stream', 'centroid_lat', 'centroid_lon']].copy()
-df['lat_index'] = lat_idx
-df['lon_index'] = lon_idx
-df['grid_lat'] = lat2d[lat_idx, lon_idx]
-df['grid_lon'] = lon2d[lat_idx, lon_idx]
-
-# Optional preview
-print(df.head())
-
-# Save lookup table
-df[['stream', 'lat_index', 'lon_index']].to_csv('./Stony_Brook/Stony_Brook_t2m_AORC_lookup.csv', index=False)
+t2m_file = build_lookup_like_reference(T2M_NC_PATH, PARAMS_CSV, T2M_OUT_CSV)
 ```
 Example:
 
