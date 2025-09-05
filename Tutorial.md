@@ -17,7 +17,7 @@ module load netcdf/gcc/hdf5-1.14.4/openmpi-4.1.6/4.9.2
 To run the example directly after compiling the script run the following command:
 
 ```bash
-mpirun -np 2 ./bin/runoff data/Stony_Brook/config_Stony_Brook.yaml
+./bin/runoff data/Stony_Brook/config_Stony_Brook.yaml
 ```
 
 This should generate the following in the `/data/Stony_Brook/outputs/` folder
