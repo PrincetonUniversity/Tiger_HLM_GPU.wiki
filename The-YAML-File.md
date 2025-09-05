@@ -28,6 +28,7 @@ initial:
   mode: "constant"
   file: ""
   values: [0.01, 0.1, 0.0, 0.1, 0.01, 1.0, 1.0, 0.0, 0.0]  
+  #Order of values: [snow, static, surface, grav, aquifer, T_air, T_soil, surf_runoff, total_runoff]
 
 parameters:
   path: "./data/Stony_Brook/"
@@ -115,7 +116,6 @@ The configuration file shown above is available at: /data/Stony_Brook/config_Sto
 * **`mode`**: Determines how to initialize model states:
 
   * `"constant"` — Uses predefined constant values which can be specified in the values "[]" array.
-     Order of values: [snow, static, surface, grav, aquifer, T_air, T_soil, surf_runoff, total_runoff]
   * `"from_file"` — Loads state variables from a specified file.
 * **`file`**: Path to the file containing initial states (only used if `mode = "from_file"`).
 
