@@ -71,7 +71,7 @@ Importantly, the snowmelt rate is limited by the available snowpack (h_snow), en
 
 * Residence times `res_ss` and `res_gw` control water release rates from gravitational and groundwater storages.
 
-* The file must have **all parameters with correct units* to avoid runtime errors.
+* The file must have all parameters with correct units* to avoid runtime errors.
 
 ---
 
