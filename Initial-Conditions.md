@@ -7,9 +7,11 @@ The `initial` block in `config.yaml` looks like this:
 
 ```yaml
 initial:
-  mode: "constant"            # Options: "constant" or "from_file"
-  value: [0.01, 0.1, 0.0, 0.0, 0.01, 1.0, 1.0, 0.0, 0.0]
-  file: "/path/to/initial.nc" # Required if mode = "from_file"
+  mode: "constant"                # Options: "constant" or "from_file"
+  file: ""                        # Required if mode = "from_file"
+  values: [0.01, 0.1, 0.0, 0.1, 0.01, 1.0, 1.0, 0.0, 0.0]  # Initial values for each state variable (if mode is "constant")
+  # Order of values: [snow, static, surface, grav, aquifer, T_air, T_soil, surf_runoff, total_runoff]
+
 ```
 
 ## Option Definitions
@@ -27,12 +29,12 @@ Example:
 ```yaml
 initial:
   mode: "constant"
-  value: [0.01, 0.1, 0.0, 0.0, 0.01, 1.0, 1.0, 0.0, 0.0]
+  values: [0.01, 0.1, 0.0, 0.1, 0.01, 1.0, 1.0, 0.0, 0.0] 
 ```
 
-### Mode = `"file"`: Initial State from NetCDF File
+### Mode = `"from_file"`: Initial State from NetCDF File
 
-When `mode` is set to `"file"`, the model loads the initial conditions from a NetCDF file.
+When `mode` is set to `"from_file"`, the model loads the initial conditions from a NetCDF file.
 
 * The file must contain a 2D variable where:
 
@@ -50,7 +52,7 @@ Example:
 ```yaml
 initial:
   mode: "from_file"
-  file: "/data/[final_20190101_20190110.nc]"
+  file: "/data/final_20190101_20190110.nc"
 ```
 
 ## Best Practices
