@@ -27,12 +27,13 @@ time_period:
 initial:
   mode: "constant"
   file: ""
+  values: [0.01, 0.1, 0.0, 0.1, 0.01, 1.0, 1.0, 0.0, 0.0]  # Initial values for each state variable (if mode is "constant")
+  # Order of values: [snow, static, surface, grav, aquifer, T_air, T_soil, surf_runoff, total_runoff]
+
 
 parameters:
   path: "./data/Stony_Brook/"
   spatially_varying_file: "./Stony_Brook_spatial_params.csv"
-  constant_parameters_index: [1, 2, 3]
-  constant_parameters_values: [0.1, 0.05, 0.01]
 
 forcings:
   type: "netcdf"
@@ -61,28 +62,28 @@ forcing_mappings:
       file: "Stony_Brook_t2m_AORC_lookup.csv"
 
 output:
-  print_interval: 1
-  query_dt: 60.0
-  states: [0, 1, 2, 3, 4, 5, 6, 7, 8]
-  output_path: "./data/Stony_Brook/outputs/"
-  output_file: "dense.nc"
-  final_output_file: "final.nc"
-  runoff_output_file: "runoff.nc"
+  print_interval: 1                   # Controls how often to print (e.g. chunk index or timestep)
+  query_dt: 60.0                       # Interval between outputs in minutes
+  states: [0, 1, 2, 3, 4, 5, 6, 7, 8]  # Which state variables to output
+  output_path: "./data/Stony_Brook/outputs/" 
+  output_file: "dense.nc"            # Default dense output filename (can be overridden per chunk)
+  final_output_file: "final.nc"        # Name of the final state NetCDF file
+  runoff_output_file: "runoff.nc"      # Name of the runoff NetCDF file
 
 solver:
-  rtol: 1e-6
-  atol: 1e-9
-  safety: 0.9
-  min_scale: 0.2
-  max_scale: 10.0
-  override_tolerances: true
-  initial_step: 0.001
-  override_initial_step: true
+  rtol: 1e-6                     # Relative tolerance for ODE solver
+  atol: 1e-9                     # Absolute tolerance for ODE solver
+  safety: 0.9                    # Safety factor for adaptive time step scaling
+  min_scale: 0.2                 # Minimum allowed scaling for time step reduction
+  max_scale: 10.0                # Maximum allowed scaling for time step growth
+  override_tolerances: true      # If true, forces the use of rtol/atol here
+  initial_step: 0.001            # Suggested initial time step (in minutes)
+  override_initial_step: true    # If true, overrides automatic h0 guess with this value
 
 flags:
-  use_mpi: true
-  uses_dam: false
-  convert_area: false
+  use_mpi: false              # Set to false to disable MPI and run in serial
+  max_gpu_mem_gb: 95          # Total GPU memory in GiB
+  gpu_mem_buffer_pct: 15      # Reserve 15% as safety buffer
 ```
 
 The configuration file shown above is available at: /data/Stony_Brook/config_Stony_Brook.yaml.
