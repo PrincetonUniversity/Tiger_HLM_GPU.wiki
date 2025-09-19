@@ -45,12 +45,14 @@ forcings:
       var_name: "pr"
       time_resolution: "1h"
       required: true
+      dims: "time, latitude, longitude"      
 
     - name: "t2m"
       file: "t2m_daily_avg_AORC_{year}.nc"
       var_name: "t2m"
       time_resolution: "24h"
       required: true
+      dims: "time, latitude, longitude"     
 
 forcing_mappings:
   path: "."
