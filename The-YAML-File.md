@@ -3,7 +3,7 @@
 The Tiger-HLM-Runoff YAML configuration file specifies all required parameters to run the **Runoff5** model using AORC forcing data. It defines time periods, input data locations, solver settings, output controls, and runtime flags. The configuration file is passed as an argument when executing the module:
 
 ```bash
-mpirun -np 2 ./bin/runoff data/config.yaml
+./bin/runoff data/config.yaml
 ```
 
 The program will parse the `config.yaml` at runtime and use the specified values to initialize and execute the simulation. Any parameters not used can be left blank or commented out.
