@@ -10,7 +10,7 @@ Each row represents a single stream link, and column names must match **exactly*
   Unique identifier for each stream link.
 
 * **`next_stream`**
-  ID of the downstream link (`-1` if outlet).
+  ID of the downstream link (optional to pass it to the runoff model).
 
 * **`drainage_area_km2`**
   Total drainage area for the link $km²$.
