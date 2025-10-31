@@ -87,7 +87,7 @@ $$
 - **H₁** – Static soil water storage  
 - **Pᵣ** – Rainfall input  
 - **Rₑₓ** – Excess water overflow to surface when $H_1 > H_u$ or ground is frozen  
-- **ETₛ** – Actual evapotranspiration, $ET_s = \min(PET, H_1) \cdot f(s)$  
+- **ETₛ** – Actual evapotranspiration, $ET_s = \min(PET, H_1) 
 
 > **Code mapping:** `dydt[STATE_STATIC] = d1 - out1`, where `d1` is water input and `out1` is evapotranspiration.
 
