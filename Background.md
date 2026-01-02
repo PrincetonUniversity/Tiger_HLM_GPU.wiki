@@ -41,12 +41,12 @@ The evolution of these storages is described by a system of **ordinary different
 ### 1. Snow Storage (H₀)
 
 $$
-\frac{dH_0}{dt} = P_s - M_s
+\frac{dH_0}{dt} = X_0 - Y_0
 $$
 
 - **H₀** – Snow water equivalent (SWE)  
-- **Pₛ** – Snow accumulation from precipitation (only when $T < T_{\text{thr}}$)  
-- **Mₛ** – Snowmelt released as liquid water (only when $T > T_{\text{melt}}$)  
+- **$X_0$** – Snow accumulation from precipitation (only when $T < T_{\text{thr}}$)  
+- **$Y_0$** – Snowmelt released as liquid water (only when $T > T_{\text{melt}}$)  
 
 #### Snow Tank Process Description
 
