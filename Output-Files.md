@@ -5,12 +5,18 @@ The **Tiger-HLM Routing** module writes its simulation results as **NetCDF** fil
 All output settings are controlled through the configuration file:
 
 ```yaml
+
 output:
+  print_interval: 1
+  query_dt: 60.0
+  final_interval_minutes: 0
+  states: [0, 1, 2, 3, 4, 5, 6, 7, 8].        # State variables to include
   output_path: "./data/Stony_Brook/outputs/"  # Directory where results are stored
   output_file: "dense.nc"                     # Full dense output file (time × system × state)
   final_output_file: "final.nc"               # Final states for each system
-  runoff_output_file: "runoff.nc"             # Optional: only surface and total runoff
-  states: [0,1,2,3,4,5,6,7,8]                 # State variables to include
+  runoff_output_file: "runoff.nc"             # Optional: only surface and total runoff  
+  final_per_year: True                        # Optional: if you want to save out one final file per year instead of a final file being saved out after every chunk
+  runoff_vars: [total_runoff, surface_runoff] # Optional: can specify which variable you want         
 ```
 
 ### Enabling and Disabling Outputs
