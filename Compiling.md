@@ -117,3 +117,30 @@ For MPI + CUDA builds, the following setups are recommended:
 * Use the **latest CUDA Toolkit** and **MPI** implementation available on your system.
 * Ensure that the target GPU architecture (`sm_90` by default) matches your hardware; adjust the `-gencode` flags in the Makefile if needed.
 * The code requires CUDA-enabled hardware; no CPU-only fallback is provided.
+
+### Switching PET Schemes
+
+The runoff model supports two PET formulations, **Oudin** and **Hamon** (see [Background](Background#pet-schemes) for the underlying equations and paper references), but only one is active per build. The choice is hardcoded in `src/models/model_Runoff5.hpp`, inside `Runoff5::rhs()`:
+
+```cpp
+// double pet    = HamonPET(temperature, lat, doy); // potential evapotranspiration [m/min]
+double pet = OudinPET(temperature, lat, doy); // potential evapotranspiration [m/min]
+```
+
+By default, **Oudin** is active and **Hamon** is commented out.
+
+To switch to Hamon:
+
+```cpp
+double pet    = HamonPET(temperature, lat, doy); // potential evapotranspiration [m/min]
+// double pet = OudinPET(temperature, lat, doy); // potential evapotranspiration [m/min]
+```
+
+After editing, rebuild from the repo root:
+
+```bash
+make clean
+make
+```
+
+This produces a new `bin/runoff` with the selected PET scheme baked in. There is currently no config-level flag to choose the PET scheme at runtime, switching requires a source edit and recompile, so keep track of which binary/module version corresponds to which PET scheme if you maintain multiple builds.
