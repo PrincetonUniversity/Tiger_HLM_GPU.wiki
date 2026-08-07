@@ -118,7 +118,7 @@ For MPI + CUDA builds, the following setups are recommended:
 * Ensure that the target GPU architecture (`sm_90` by default) matches your hardware; adjust the `-gencode` flags in the Makefile if needed.
 * The code requires CUDA-enabled hardware; no CPU-only fallback is provided.
 
-### Switching PET Schemes
+## Switching PET Schemes
 
 The runoff model supports two PET formulations, **Oudin** and **Hamon** (see [Background](Background#pet-schemes) for the underlying equations and paper references), but only one is active per build. The choice is hardcoded in `src/models/model_Runoff5.hpp`, inside `Runoff5::rhs()`:
 
