@@ -1,4 +1,4 @@
-Tiger-HLM is a distributed rainfall-runoff-streamflow model based on the original HLM concept developed by the Iowa Flood Center (IFC).  
+Tiger-HLM is a fully distributed rainfall-runoff-streamflow model based on the original HLM concept developed by the Iowa Flood Center (IFC).  
 
 It builds upon the **HLM TETIS** framework, which decomposes hydrologic processes into interconnected storage components to better capture runoff generation mechanisms across diverse landscapes. In this framework, hydrologic processes are simulated by partitioning the landscape into **self-contained hydrologic response units**, where **each hillslope is directly linked to a corresponding river segment**. This structure enables the formulation of a system of ordinary differential equations (ODEs) to represent water fluxes throughout the network.
 
@@ -81,15 +81,30 @@ The snow tank controls how precipitation is partitioned between snowfall and rai
 ### 2. Static Soil Moisture (H₁)
 
 $$
-\frac{dH_1}{dt} = (P_r + M_s) - R_{\text{ex}} - ET_s
+\frac{dH_1}{dt} =
+\begin{cases}
+(P_r + M_s) - R_{\text{ex}} - ET_s, & T_z > 0^{\circ}\text{C} \\[4pt]
+-ET_s, & T_z \le 0^{\circ}\text{C}
+\end{cases}
 $$
 
 - **H₁** – Static soil water storage  
 - **Pᵣ** – Rainfall input  
 - **Rₑₓ** – Excess water overflow to surface when $H_1 > H_u$ or ground is frozen  
-- **ETₛ** – Actual evapotranspiration, $ET_s = \min(PET, H_1) 
+- **ETₛ** – Actual evapotranspiration, computed in two steps:
+  1. $ET_{\max} = \min(PET, H_1)$ — potential ET capped by available static-tank storage
+  2. $ET_s$ is $ET_{\max}$ scaled by relative soil moisture $s = H_1/H_{max}$ against the wilting point $s_w$ and stomatal-closure point $s_s$:
+     $$
+     ET_s =
+     \begin{cases}
+     0, & s \le s_w \\
+     ET_{\max}\,\dfrac{s - s_w}{s_s - s_w}, & s_w < s \le s_s \\
+     ET_{\max}, & s > s_s
+     \end{cases}
+     $$
+- **$T_z$** – Soil temperature; when $T_z \le 0^{\circ}\text{C}$ (frozen ground), incoming water bypasses the static tank entirely and only ET continues to drain it — see [Soil Temperature](#soil-temperature) below.
 
-> **Code mapping:** `dydt[STATE_STATIC] = d1 - out1`, where `d1` is water input and `out1` is evapotranspiration.
+> **Code mapping:** `dydt[STATE_STATIC] = d1 - out1`, where `d1` is water input and `out1` is evapotranspiration (`out1 = ETactual(Emax, s_stat, sw, ss)`).
 
 ---
 
@@ -101,23 +116,50 @@ Two potential evapotranspiration (PET) formulations are implemented in `model_Ru
 
 **[Hamon PET](https://doi.org/10.1061/JYCEAJ.0000599)** estimates PET from saturation vapor pressure and daylight fraction, also using only temperature and latitude as inputs, with different empirical assumptions than Oudin.
 
-Both return PET in **m/min**, matching the units expected by the static soil moisture ODE ($ET_s = \min(PET, H_1)$ ).
-
+Both return PET in **m/min**, matching the units expected by the static soil moisture ODE.
 
 ---
 
+### Soil Temperature
+
+Soil temperature $T_z$ controls whether the ground is frozen, which in turn governs the frozen-ground bypass in both the static tank (above) and the surface tank (below). It is computed from daily air temperature and snow depth, following [Rankinen et al. (2004)](https://doi.org/10.5194/hess-8-706-2004) and validated globally by Li et al. (2026).
+
+The soil temperature before snow-cover correction:
+
+$$
+T_{\star}^{t+1} = T_z^{t} + \frac{\Delta t\, K_T}{C_A\,(2Z_S)^2}\bigl(T_{\text{air}}^{t} - T_z^{t}\bigr), \qquad C_A = C_S + C_{\text{ice}}
+$$
+
+where $T_z^t$ is soil temperature at time $t$, $T_{\text{air}}^t$ the daily air temperature, $\Delta t$ the daily time step, $K_T$ the soil thermal conductivity, $C_S$ the volumetric heat capacity of soil, $C_{\text{ice}}$ the latent-heat correction for freeze–thaw, and $2Z_S$ the soil layer depth.
+
+Snow cover then damps the temperature change through an empirical decay:
+
+$$
+T_z^{t+1} = T_{\star}^{t+1}\,\exp(-f_S\,D_S)
+$$
+
+where $f_S$ is an empirical damping parameter and $D_S$ is the snow depth.
+
+Ground is considered frozen when $T_z \le 0^{\circ}\text{C}$.
+
+---
 ### 3. Surface Water Storage (H₂)
 
 $$
-\frac{dH_2}{dt} = R_{\text{ex}} - I_s - Q_s
+\frac{dH_2}{dt} =
+\begin{cases}
+R_{\text{ex}} - I_s - Q_s, & T_z > 0^{\circ}\text{C} \\[4pt]
+X_1 - Q_s, & T_z \le 0^{\circ}\text{C}
+\end{cases}
 $$
 
 - **H₂** – Surface storage  
-- **Iₛ** – Infiltration to gravitational storage (blocked if ground is frozen)  
-- **Qₛ** – Overland flow, computed with Manning’s equation:
+- **Iₛ** – Infiltration to gravitational storage (blocked entirely when ground is frozen, $T_z \le 0^{\circ}\text{C}$)  
+- **Qₛ** – Overland flow, computed with Manning's equation:
   $$
   Q_s = H_2 \cdot \min\Bigl(1, \alpha_2 \frac{L}{A_h} \cdot 60\Bigr)
   $$
+- When the ground is frozen, all liquid water input ($X_1$, i.e. rainfall plus snowmelt) bypasses the static tank and infiltration and flows directly into the surface tank — see [Soil Temperature](#soil-temperature) above.
 
 where:
 $$
