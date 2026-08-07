@@ -101,7 +101,7 @@ Two potential evapotranspiration (PET) formulations are implemented in `model_Ru
 
 **[Hamon PET](https://doi.org/10.1061/JYCEAJ.0000599)** estimates PET from saturation vapor pressure and daylight fraction, also using only temperature and latitude as inputs, with different empirical assumptions than Oudin.
 
-Both return PET in **m/min**, matching the units expected by the static soil moisture ODE ($ET_s = \min(PET, H_1)$).
+Both return PET in **m/min**, matching the units expected by the static soil moisture ODE ($ET_s = \min(PET, H_1)$ ).
 
 
 ---
@@ -185,7 +185,7 @@ Tiger-HLM Runoff is implemented as a GPU-accelerated hydrologic solver:
 
 ## Coupling with Tiger-HLM Routing
 
-- The runoff output (\(R_{\text{total}}\)) from each hillslope is used as an input to the **Tiger-HLM Routing** module.  
+- The runoff output ( \(R_{\text{total}}\) ) from each hillslope is used as an input to the **Tiger-HLM Routing** module.  
 - This enables simulation of **streamflow** across the entire river network.  
 - Both modules can operate independently or in an integrated workflow.
 
