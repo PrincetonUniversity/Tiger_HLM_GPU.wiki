@@ -93,6 +93,19 @@ $$
 
 ---
 
+### PET Schemes
+
+Two potential evapotranspiration (PET) formulations are implemented in `model_Runoff5.hpp`: **[Oudin](https://doi.org/10.1016/j.jhydrol.2004.08.026)** and **[Hamon](https://doi.org/10.1061/JYCEAJ.0000599)**. Only one is active at compile time.
+
+**[Oudin PET](https://doi.org/10.1016/j.jhydrol.2004.08.026)** (currently active by default) estimates PET from extraterrestrial radiation (derived from latitude and day-of-year) and air temperature. It requires no additional meteorological inputs beyond temperature, making it well suited for large-domain runs where humidity/wind data aren't available. This is the default PET scheme in Tiger-HLM.
+
+**[Hamon PET](https://doi.org/10.1061/JYCEAJ.0000599)** estimates PET from saturation vapor pressure and daylight fraction, also using only temperature and latitude as inputs, with different empirical assumptions than Oudin.
+
+Both return PET in **m/min**, matching the units expected by the static soil moisture ODE ($ET_s = \min(PET, H_1)$).
+
+
+---
+
 ### 3. Surface Water Storage (H₂)
 
 $$
