@@ -1,6 +1,6 @@
 ## FAQ
 
-This page collects answers to common questions as they come up while setting up and running Tiger-HLM-Runoff.
+This page collects answers to common questions as they come up while setting up and running Tiger-HLM Runoff module.
 
 ### Reporting an issue
 
