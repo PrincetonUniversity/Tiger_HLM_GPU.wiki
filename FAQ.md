@@ -4,7 +4,7 @@ This page collects answers to common questions as they come up while setting up 
 
 ### Reporting an issue
 
-Please open issues on the [GitHub Issues page](https://github.com/PrincetonUniversity/Tiger_HLM_GPU/issues) rather than reaching out individually — it keeps a searchable record for others hitting the same problem.
+Please open issues on the [GitHub Issues page](https://github.com/PrincetonUniversity/Tiger_HLM_GPU/issues) rather than reaching out individually, it keeps a searchable record for others hitting the same problem.
 
 When opening an issue, it helps to include:
 - The exact error message or unexpected behavior you're seeing
