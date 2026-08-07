@@ -136,7 +136,7 @@ The configuration file shown above is available at: /data/Stony_Brook/config_Sto
 
 * **`type`**: Format of input forcing data. Currently supports `"netcdf"`.
 * **`path`**: Directory containing forcing files.
-* **`time_chunking`**: If `true`, forcing data will be loaded in time chunks to manage memory usage.
+* **`time_chunking`** *(optional, default `true`)*: Only affects chunk sizing when no `forcings.variables[*].time_chunk_size` is set. In that case, `true` computes chunk size automatically from `flags.max_gpu_mem_gb`; `false` does the same computation but additionally caps it to the remaining simulation window. If any forcing variable specifies `time_chunk_size` directly, that value is used as-is and this flag has no effect. **In practice, most configs set `time_chunk_size` explicitly.**
 
 #### `forcings.variables` (list)
 
@@ -146,7 +146,7 @@ Each forcing variable is specified with:
 * **`file`**: Template filename for NetCDF input, supports `{year}` placeholders.
 * **`var_name`**: Name of the variable inside the NetCDF file.
 * **`time_resolution`**: Temporal resolution of the forcing (e.g., `"1h"`, `"24h"`).
-* **`time_chunk_size`** *(optional)*: Number of days per chunk to load (overrides automatic chunking if set).
+* **`time_chunk_size`** *(optional)*: Number of days per chunk to load. If set on any forcing variable, this value is used directly and fully bypasses GPU-memory-based automatic chunk sizing (see `forcings.time_chunking` above), this is the recommended way to control chunk size explicitly.
 * **`required`**: If `true`, the variable must be present; if `false`, missing data will be zero-filled.
 
 ---
@@ -165,11 +165,14 @@ Each forcing variable is specified with:
 
 * **`print_interval`**: Frequency (in chunks or timesteps) to print progress to console.
 * **`query_dt`**: Time interval between outputs in minutes.
-* **`states`**: List of state variable indices to include in the output.
+* **`states`**: List of state variable indices to include in the dense output (`output_file`). Provide one or more indices from the model's state list (see `initial.values` ordering, e.g. `[snow, static, surface, grav, aquifer, T_air, T_soil, surf_runoff, total_runoff]` for Runoff5). If the list is empty, or includes all state indices, the full dense array is written (one `outputs(system, time, variable)` array, as in the example above). If a strict subset is given (e.g. `states: [1]` for just the static-tank height), the dense file instead writes one 2D `(system, time)` variable per selected state, named after the state (e.g. `static`) — this produces a much smaller file than the full dense output.
 * **`output_path`**: Directory where output NetCDF files will be written.
-* **`output_file`**: Filename for dense output files (per chunk).
-* **`final_output_file`**: Name of the final NetCDF file containing the final model state.
-* **`runoff_output_file`**: Filename for runoff-specific output.
+* **`output_file`**: Filename for dense output files (per chunk). Leave empty (`""`) to disable dense output entirely.
+* **`final_output_file`**: Name of the final NetCDF file containing the final model state. Leave empty (`""`) to disable final-state output.
+* **`final_per_year`** *(optional, default `false`)*: If `true`, only write the final-state file once at the end of the year (on the last chunk) instead of after every chunk.
+* **`final_interval_minutes`** *(optional, default `0` = disabled)*: If set > 0, write periodic 2D final-state snapshots at this interval (in minutes) instead of once per chunk/year — e.g. `60` writes an hourly restart file (`final_YYYYMMDDHH.nc`) for every hour of simulation. Useful for mid-run resume/forecasting use cases. **Storage warning:** this multiplies the number of final-state files written (e.g. 8,760/year at hourly), so only enable it if you specifically need sub-year restart granularity.
+* **`runoff_output_file`**: Filename for runoff-specific output. Leave empty (`""`) to disable runoff-rate output.
+* **`runoff_vars`** *(optional, list, default: both)*: Which runoff variables to write to `runoff_output_file`. Accepts `surface_runoff`, `total_runoff`, or `both`/`all`. If omitted, both are written.
 
 ---
 
